@@ -1,9 +1,9 @@
-﻿using System.Reflection;
-using NetPad.Compilation.Scripts.Dependencies;
+﻿using NetPad.Compilation.Scripts.Dependencies;
 using NetPad.DotNet;
 using NetPad.DotNet.CodeAnalysis;
 using NetPad.DotNet.References;
 using NetPad.Scripts;
+using NetPad.Utilities;
 
 namespace NetPad.Compilation.Scripts;
 
@@ -66,18 +66,7 @@ public class ScriptCompiler(
         var referenceAssemblyFiles = dependencies.References
             .Where(x => x.Dependant != Dependant.ScriptHost)
             .SelectMany(x => x.Assets)
-            .DistinctBy(x => x.Path)
-            .Where(x => x.IsManagedAssembly)
-            .Select(x => new
-            {
-                x.Path,
-                AssemblyName = AssemblyName.GetAssemblyName(x.Path)
-            })
-            // Choose the highest version of duplicate assemblies
-            .GroupBy(a => a.AssemblyName.Name)
-            .Select(grp => grp.OrderBy(x => x.AssemblyName.Version).Last())
-            .Select(x => x.Path)
-            .ToHashSet();
+            .SelectBestAssemblyAssetPaths();
 
         return TryPermutations(
             code,

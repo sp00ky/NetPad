@@ -1,5 +1,4 @@
 using System.IO;
-using System.Reflection;
 using Microsoft.CodeAnalysis;
 using NetPad.Common;
 using NetPad.Compilation;
@@ -10,6 +9,7 @@ using NetPad.DotNet.References;
 using NetPad.IO;
 using NetPad.Packages;
 using NetPad.Presentation;
+using NetPad.Utilities;
 using O2Html;
 using SourceCodeCollection = NetPad.DotNet.CodeAnalysis.SourceCodeCollection;
 
@@ -93,18 +93,7 @@ public partial class ExternalScriptRunner
             .ToArray();
 
         // Get assembly file assets
-        var assemblyFilePaths = referenceAssets
-            .Where(a => a.IsManagedAssembly)
-            .Select(x => new
-            {
-                x.Path,
-                AssemblyName = AssemblyName.GetAssemblyName(x.Path)
-            })
-            // Choose the highest version of duplicate assemblies
-            .GroupBy(a => a.AssemblyName.Name)
-            .Select(grp => grp.OrderBy(x => x.AssemblyName.Version).Last())
-            .Select(x => x.Path)
-            .ToHashSet();
+        var assemblyFilePaths = referenceAssets.SelectBestAssemblyAssetPaths();
 
 
         // Add assembly files needed to support running external process

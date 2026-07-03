@@ -15,6 +15,10 @@ tutorials to get you started reading and contributing to the NetPad code base.
 Please see how to build and develop NetPad
 locally [here](https://github.com/tareqimbasher/NetPad/blob/main/CONTRIBUTING.md).
 
+## Proposals <!-- {docsify-ignore} -->
+
+* [Avalonia AI Frontend](proposals/Avalonia-AI-Frontend.md)
+
 ## Contributing <!-- {docsify-ignore} -->
 
 Please see contribution details and

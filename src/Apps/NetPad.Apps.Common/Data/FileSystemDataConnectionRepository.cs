@@ -127,6 +127,12 @@ public class FileSystemDataConnectionRepository : IDataConnectionRepository
 
     private async Task SaveToFileAsync(DataConnectionFileV1 file)
     {
+        var directoryPath = System.IO.Path.GetDirectoryName(_connectionsFilePath.Path);
+        if (!string.IsNullOrWhiteSpace(directoryPath))
+        {
+            Directory.CreateDirectory(directoryPath);
+        }
+
         // Ensure connections reference the latest server instances before serializing
         var serverMap = file.DatabaseServers.ToDictionary(s => s.Id);
         foreach (var conn in file.Connections.OfType<DatabaseConnection>())

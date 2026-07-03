@@ -107,7 +107,8 @@ internal class EntityFrameworkResourcesGenerator(
                               output =>
                               {
                                   DumpExtension.Sink.SqlWrite(output + "\n");
-                              }
+                              },
+                              Microsoft.Extensions.Logging.LogLevel.Information
                           );
 
                       base.OnConfiguring(optionsBuilder);
